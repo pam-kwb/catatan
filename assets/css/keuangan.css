@@ -1,0 +1,100 @@
+/******************************************************************
+ * PROJECT      : JKS - Jimmy Knowledge System (Frontend)
+ * MODULE       : GAYA BUKU KAS
+ * FILE         : assets/css/keuangan.css
+ * VERSION      : 0.5.0
+ * AUTHOR       : Jimmy
+ * CREATED      : 2026-12-03
+ * LAST UPDATE  : 2026-12-03
+ *
+ * DESCRIPTION
+ * ----------------------------------------------------------------
+ * Tampilan halaman Keuangan dan Buku Kas: kartu ringkasan, tombol
+ * catat, daftar transaksi, laporan, dan cetak.
+ *
+ * VERSION HISTORY
+ * ----------------------------------------------------------------
+ * 0.5.0 - Dibuat.
+ *
+ * DEPENDENCIES
+ * ----------------------------------------------------------------
+ * Required
+ * - tokens.css, base.css, components.css
+ * Used By
+ * - keuangan.html, keuangan-buku.html
+ ******************************************************************/
+
+/* ---- Daftar buku ---- */
+.kas-book { display: flex; align-items: center; gap: var(--space-3); }
+.kas-book-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--color-primary-soft); font-size: 1.4rem; flex: none; }
+
+/* ---- Halaman buku ---- */
+.kas-page { max-width: 860px; margin: 0 auto; }
+.kas-title { margin: var(--space-2) 0 var(--space-4); }
+
+.kas-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.kas-card { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); min-width: 0; }
+.kas-card-label { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kas-card-value { margin-top: 2px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; word-break: break-word; }
+.kas-in .kas-card-value { color: var(--color-success); }
+.kas-out .kas-card-value, .kas-neg .kas-card-value { color: var(--color-danger); }
+.kas-total { background: var(--gradient-app); border: 0; color: #fff; }
+.kas-total .kas-card-label { color: #ffe0ee; }
+.kas-link { margin-top: 2px; padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; font-size: var(--text-xs); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.kas-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); }
+.kas-add { padding: 16px; border: 2px solid transparent; border-radius: 16px; font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: transform 0.1s; }
+.kas-add:active { transform: scale(0.98); }
+.kas-add.is-in { background: var(--color-success); color: #fff; }
+.kas-add.is-out { background: var(--color-danger); color: #fff; }
+
+/* ---- Daftar transaksi ---- */
+.kas-day-title { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-xs); font-weight: 800; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.kas-day-title:first-child { margin-top: 0; }
+.kas-tx { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--color-border); background: none; color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
+.kas-tx:hover { background: var(--color-surface-2); }
+.kas-tx-main { display: flex; flex-direction: column; min-width: 0; }
+.kas-tx-name { font-weight: 700; word-break: break-word; }
+.kas-tx-cat { font-size: var(--text-xs); color: var(--color-muted); }
+.kas-tx-amount { font-weight: 800; white-space: nowrap; }
+.is-in { color: var(--color-success); }
+.is-out { color: var(--color-danger); }
+
+/* ---- Laporan ---- */
+.kas-print-title { display: none; }
+.kas-table-wrap { overflow-x: auto; }
+.kas-table { min-width: 560px; }
+.kas-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kas-table tr.is-open td, .kas-table tr.is-total td { font-weight: 800; background: var(--color-surface-2); }
+.kas-table tr.is-total td { border-top: 2px solid var(--color-text); }
+.kas-breaks { margin-top: var(--space-5); align-items: start; }
+.kas-break h3 { margin-bottom: var(--space-3); }
+.kas-bar-row { margin-bottom: var(--space-3); }
+.kas-bar-head { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; }
+.kas-bar { height: 10px; border-radius: 999px; background: var(--color-surface-2); overflow: hidden; margin-top: 4px; }
+.kas-bar-fill { height: 100%; border-radius: 999px; }
+.kas-bar-fill.is-in { background: var(--color-success); }
+.kas-bar-fill.is-out { background: var(--color-primary); }
+.kas-print-bar { margin-top: var(--space-4); }
+
+/* ---- Form ---- */
+.kas-form.is-in .input:focus, .kas-form.is-in .select:focus { border-color: var(--color-success); }
+.kas-money { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 820px) {
+  .kas-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kas-total, .kas-neg { grid-column: 1 / -1; order: -1; }
+  .kas-cards > .kas-card:first-child { grid-column: 1 / -1; order: 3; display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+  .kas-cards > .kas-card:first-child .kas-card-value { margin: 0; }
+  .kas-card-value { font-size: 1.05rem; }
+}
+
+/* ---- Cetak: hanya laporan ---- */
+@media print {
+  body[data-page="finance-book"] .kas-cards, body[data-page="finance-book"] .kas-actions, body[data-page="finance-book"] .tabs,
+  body[data-page="finance-book"] .kas-title, body[data-page="finance-book"] .kas-print-bar, body[data-page="finance-book"] .notice { display: none !important; }
+  .kas-print-title { display: block; margin-bottom: 8px; }
+  .kas-table { min-width: 0; font-size: 11pt; }
+  .kas-table tr.is-open td, .kas-table tr.is-total td { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kas-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

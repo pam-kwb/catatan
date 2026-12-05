@@ -1,0 +1,95 @@
+/******************************************************************
+ * PROJECT      : JKS - Jimmy Knowledge System (Frontend)
+ * MODULE       : BASE STYLE
+ * FILE         : assets/css/base.css
+ * VERSION      : 0.2.0
+ * AUTHOR       : Jimmy
+ * CREATED      : 2026-11-24
+ * LAST UPDATE  : 2026-12-01
+ *
+ * DESCRIPTION
+ * ----------------------------------------------------------------
+ * Pengaturan dasar: reset ringan, huruf, tautan, fokus, dan kelas
+ * bantu umum.
+ *
+ * VERSION HISTORY
+ * ----------------------------------------------------------------
+ * 0.1.0 - Rangka awal.
+ * 0.2.0 - Judul memakai huruf display, fokus dan seleksi bertema teal.
+ *
+ * DEPENDENCIES
+ * ----------------------------------------------------------------
+ * Required
+ * - (tidak ada)
+ * Used By
+ * - Semua halaman
+ ******************************************************************/
+
+/* ============================================================
+ * 1. RESET RINGAN
+ * ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  letter-spacing: -0.02em;
+}
+h1 { font-size: var(--text-xl); font-weight: 800; }
+h2 { font-size: var(--text-lg); font-weight: 700; }
+h3 { font-size: var(--text-md); font-weight: 700; }
+p  { margin: 0 0 var(--space-3); }
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+::selection { background: var(--color-primary); color: var(--color-primary-contrast); }
+
+img, svg { max-width: 100%; }
+
+/* ============================================================
+ * 2. FOKUS DAN AKSESIBILITAS
+ * ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============================================================
+ * 3. KELAS BANTU
+ * ============================================================ */
+.muted { color: var(--color-muted); }
+.small { font-size: var(--text-sm); }
+.mono  { font-family: var(--font-mono); }
+.center { text-align: center; }
+
+.stack > * + * { margin-top: var(--space-3); }
+.row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.row-between { justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

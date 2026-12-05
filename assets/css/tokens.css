@@ -1,0 +1,167 @@
+/******************************************************************
+ * PROJECT      : JKS - Jimmy Knowledge System (Frontend)
+ * MODULE       : DESIGN TOKENS
+ * FILE         : assets/css/tokens.css
+ * VERSION      : 0.3.0
+ * AUTHOR       : Jimmy
+ * CREATED      : 2026-11-24
+ * LAST UPDATE  : 2026-12-01
+ *
+ * DESCRIPTION
+ * ----------------------------------------------------------------
+ * Nilai desain (warna, jarak, huruf, sudut) dalam satu tempat.
+ * Untuk mengubah tampilan seluruh aplikasi, ubah file ini lebih dulu.
+ * Tema terang adalah bawaan; tema gelap mengikuti perangkat, atau
+ * dipaksa lewat atribut data-theme pada elemen html.
+ *
+ * VERSION HISTORY
+ * ----------------------------------------------------------------
+ * 0.1.0 - Rangka awal.
+ * 0.3.0 - Tampilan baru: palet teal dan tinta, menu samping gelap,
+ *         huruf Bricolage Grotesque (judul) dan Figtree (isi).
+ *
+ * DEPENDENCIES
+ * ----------------------------------------------------------------
+ * Required
+ * - Google Fonts (opsional; bila gagal dimuat, huruf sistem dipakai)
+ * Used By
+ * - Semua halaman
+ ******************************************************************/
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap");
+
+/* ============================================================
+ * 1. TOKEN TERANG (BAWAAN)
+ * ============================================================ */
+:root {
+  color-scheme: light dark;
+
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.3rem;
+  --text-xl: 2rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --header-height: 56px;
+  --bottom-bar-height: 64px;
+  --sidebar-width: 236px;
+  --content-max: 980px;
+
+  --color-bg: #fff3f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbe1ee;
+  --color-text: #36111f;
+  --color-muted: #86556b;
+  --color-border: #f2cadc;
+
+  --color-primary: #d81b79;
+  --color-primary-hover: #b01262;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: #fde0ee;
+
+  --color-success: #1a7f37;
+  --color-success-soft: #e0f3e6;
+  --color-warning: #8f5f00;
+  --color-warning-soft: #fff1cc;
+  --color-danger: #c4262e;
+  --color-danger-soft: #fce6e7;
+  --color-info: #0b64b8;
+  --color-info-soft: #e0eefb;
+
+  /* Bilah atas, bilah bawah, dan layar menu (pink pekat) */
+  --color-rail: #a30f58;
+  --gradient-rail: linear-gradient(100deg, #e0348a 0%, #a30f58 100%);
+  --gradient-app: linear-gradient(160deg, #ff6fb0 0%, #d81b79 45%, #8c0e4d 100%);
+  --gradient-tile: linear-gradient(150deg, #ffa3d0 0%, #e8408f 55%, #b0125f 100%);
+  --color-rail-text: #ffffff;
+  --color-rail-muted: #ffe0ee;
+  --color-rail-hover: rgba(255, 255, 255, 0.16);
+  --color-rail-active: rgba(255, 255, 255, 0.28);
+  --color-rail-accent: #ffffff;
+
+  --shadow-sm: 0 1px 0 rgba(54, 17, 31, 0.04);
+  --shadow-md: 0 12px 32px rgba(140, 14, 77, 0.28);
+}
+
+/* ============================================================
+ * 2. TOKEN GELAP (MENGIKUTI PERANGKAT)
+ * ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #1c0a14;
+    --color-surface: #2a1220;
+    --color-surface-2: #3a1a2c;
+    --color-text: #fbe9f1;
+    --color-muted: #cfa0b7;
+    --color-border: #4a2438;
+
+    --color-primary: #ff6fb0;
+    --color-primary-hover: #ff93c4;
+    --color-primary-contrast: #3a0a22;
+    --color-primary-soft: #43182f;
+
+    --color-success: #4cc468;
+    --color-success-soft: #15301d;
+    --color-warning: #e0a82e;
+    --color-warning-soft: #342a10;
+    --color-danger: #ff7b7b;
+    --color-danger-soft: #3b1b1d;
+    --color-info: #62aaf5;
+    --color-info-soft: #14263b;
+
+    --color-rail: #4a1030;
+    --gradient-rail: linear-gradient(100deg, #7a1049 0%, #3d0b27 100%);
+    --gradient-app: linear-gradient(160deg, #a8266d 0%, #6e0f45 50%, #2e0720 100%);
+
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ============================================================
+ * 3. TOKEN GELAP (DIPAKSA PENGGUNA)
+ * ============================================================ */
+:root[data-theme="dark"] {
+  --color-bg: #1c0a14;
+  --color-surface: #2a1220;
+  --color-surface-2: #3a1a2c;
+  --color-text: #fbe9f1;
+  --color-muted: #cfa0b7;
+  --color-border: #4a2438;
+
+  --color-primary: #ff6fb0;
+  --color-primary-hover: #ff93c4;
+  --color-primary-contrast: #3a0a22;
+  --color-primary-soft: #43182f;
+
+  --color-success: #4cc468;
+  --color-success-soft: #15301d;
+  --color-warning: #e0a82e;
+  --color-warning-soft: #342a10;
+  --color-danger: #ff7b7b;
+  --color-danger-soft: #3b1b1d;
+  --color-info: #62aaf5;
+  --color-info-soft: #14263b;
+
+  --color-rail: #4a1030;
+  --gradient-rail: linear-gradient(100deg, #7a1049 0%, #3d0b27 100%);
+  --gradient-app: linear-gradient(160deg, #a8266d 0%, #6e0f45 50%, #2e0720 100%);
+
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
